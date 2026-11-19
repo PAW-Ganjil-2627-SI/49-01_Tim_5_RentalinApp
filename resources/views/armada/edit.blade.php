@@ -15,27 +15,28 @@
                     <div class="card-body">
                         <form action="{{ route('armada.update', $armada->id_armada) }}" method="POST">
                             @csrf
+                            @method('PUT')
                             <div class="mb-3">
                                 <label class="form-label">Nomor Plat</label>
-                                <input type="text" name="nomor_plat" value="{{ $armada->nomor_plat }}" class="form-control" required>
+                                <input type="text" name="nomor_plat" value="{{ old('nomor_plat', $armada->nomor_plat) }}" class="form-control" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Unit</label>
-                                <input type="text" name="unit" value="{{ $armada->unit }}" class="form-control" required>
+                                <input type="text" name="unit" value="{{ old('unit', $armada->unit) }}" class="form-control" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Tahun Pembuatan</label>
-                                <input type="number" name="tahun_pembuatan" value="{{ $armada->tahun_pembuatan }}" class="form-control" required>
+                                <input type="number" name="tahun_pembuatan" value="{{ old('tahun_pembuatan', $armada->tahun_pembuatan) }}" class="form-control" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Merek</label>
-                                <textarea name="merek" class="form-control" rows="2" required>{{ $armada->merek }}</textarea>
+                                <textarea name="merek" class="form-control" rows="2" required>{{ old('merek', $armada->merek) }}</textarea>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Transmisi</label>
                                 <select name="tipe_transmisi" class="form-control" required>
-                                    <option value="Manual" {{ $armada->transmisi == 'Manual' ? 'selected' : '' }}>Manual</option>
-                                    <option value="Automatic" {{ $armada->transmisi == 'Automatic' ? 'selected' : '' }}>Automatic</option>
+                                    <option value="Manual" {{ old('tipe_transmisi', $armada->transmisi) == 'Manual' ? 'selected' : '' }}>Manual</option>
+                                    <option value="Automatic" {{ old('tipe_transmisi', $armada->transmisi) == 'Automatic' ? 'selected' : '' }}>Automatic</option>
                                 </select>
                             </div>
                             <button type="submit" class="btn btn-primary w-100">Simpan Perubahan</button>
