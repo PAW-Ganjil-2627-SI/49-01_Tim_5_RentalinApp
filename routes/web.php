@@ -16,7 +16,6 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 });
 
-// Rute untuk pengguna yang sudah login (auth)
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
@@ -24,17 +23,22 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Rute modul armada dilindungi middleware 'auth'
+    // Hak akses baca (admin & user)
     Route::get('/armada', [ArmadaController::class, 'index'])->name('armada.index');
-    Route::get('/armada/create', [ArmadaController::class, 'create'])->name('armada.create');
-    Route::post('/armada', [ArmadaController::class, 'store'])->name('armada.store');
-    Route::post('/armada/store', [ArmadaController::class, 'store']);
-    Route::get('/armada/{id}/edit', [ArmadaController::class, 'edit'])->name('armada.edit');
+
+    // Hak akses tulis/CRUD (khusus admin)
+    Route::middleware('admin')->group(function () {
+        Route::get('/armada/create', [ArmadaController::class, 'create'])->name('armada.create');
+        Route::post('/armada', [ArmadaController::class, 'store'])->name('armada.store');
+        Route::post('/armada/store', [ArmadaController::class, 'store']);
+        Route::get('/armada/{id}/edit', [ArmadaController::class, 'edit'])->name('armada.edit');
+        Route::put('/armada/{id}', [ArmadaController::class, 'update'])->name('armada.update');
+        Route::patch('/armada/{id}', [ArmadaController::class, 'update']);
+        Route::delete('/armada/{id}', [ArmadaController::class, 'destroy'])->name('armada.destroy');
+        Route::match(['get', 'delete'], '/armada/{id}/delete', [ArmadaController::class, 'destroy'])->name('armada.delete');
+    });
+
     Route::get('/armada/{id}', function () {
         return redirect()->route('armada.index');
     });
-    Route::put('/armada/{id}', [ArmadaController::class, 'update'])->name('armada.update');
-    Route::patch('/armada/{id}', [ArmadaController::class, 'update']);
-    Route::delete('/armada/{id}', [ArmadaController::class, 'destroy'])->name('armada.destroy');
-    Route::match(['get', 'delete'], '/armada/{id}/delete', [ArmadaController::class, 'destroy'])->name('armada.delete');
 });
