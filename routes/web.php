@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/logout', [AuthController::class, 'logout']);
 
     // Hak akses baca armada (admin & user)
     Route::get('/armada', [ArmadaController::class, 'index'])->name('armada.index');
