@@ -51,3 +51,8 @@ Route::middleware('auth')->group(function () {
     // Rute modul driver dilindungi middleware 'auth'
     Route::resource('driver', DriverController::class);
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/armada', function () {
+    return \App\Models\Armada::all();
+});
