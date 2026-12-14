@@ -56,3 +56,8 @@ Route::middleware('auth')->group(function () {
 Route::get('/api/armada', function () {
     return \App\Models\Armada::all();
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/drivers', function () {
+    return \App\Models\Driver::all();
+});
