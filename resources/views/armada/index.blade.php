@@ -8,7 +8,10 @@
 </head>
 <body class="bg-light">
     <div class="container mt-5">
-        <h2 class="mb-4 text-center">Manajemen Data Armada Kendaraan</h2>
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <h2 class="mb-0">Manajemen Data Armada Kendaraan</h2>
+            <a href="{{ route('dashboard') }}" class="btn btn-secondary">&larr; Kembali ke Dashboard</a>
+        </div>
 
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArmadaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DriverController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,22 +24,45 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/logout', [AuthController::class, 'logout']);
 
-    // Rute modul armada dilindungi middleware 'auth'
+    // Hak akses baca armada (admin & user)
     Route::get('/armada', [ArmadaController::class, 'index'])->name('armada.index');
-    Route::get('/armada/create', [ArmadaController::class, 'create'])->name('armada.create');
-    Route::post('/armada', [ArmadaController::class, 'store'])->name('armada.store');
-    Route::post('/armada/store', [ArmadaController::class, 'store']);
-    Route::get('/armada/{id}/edit', [ArmadaController::class, 'edit'])->name('armada.edit');
+
+    // Hak akses tulis/CRUD armada (khusus admin)
+    Route::middleware('admin')->group(function () {
+        Route::get('/armada/create', [ArmadaController::class, 'create'])->name('armada.create');
+        Route::post('/armada', [ArmadaController::class, 'store'])->name('armada.store');
+        Route::post('/armada/store', [ArmadaController::class, 'store']);
+        Route::get('/armada/{id}/edit', [ArmadaController::class, 'edit'])->name('armada.edit');
+        Route::get('/armada/edit/{id}', [ArmadaController::class, 'edit']);
+        Route::put('/armada/{id}', [ArmadaController::class, 'update'])->name('armada.update');
+        Route::patch('/armada/{id}', [ArmadaController::class, 'update']);
+        Route::post('/armada/update/{id}', [ArmadaController::class, 'update']);
+        Route::delete('/armada/{id}', [ArmadaController::class, 'destroy'])->name('armada.destroy');
+        Route::match(['get', 'delete'], '/armada/{id}/delete', [ArmadaController::class, 'destroy'])->name('armada.delete');
+        Route::get('/armada/destroy/{id}', [ArmadaController::class, 'destroy']);
+    });
+
     Route::get('/armada/{id}', function () {
         return redirect()->route('armada.index');
     });
-    Route::put('/armada/{id}', [ArmadaController::class, 'update'])->name('armada.update');
-    Route::patch('/armada/{id}', [ArmadaController::class, 'update']);
-    Route::delete('/armada/{id}', [ArmadaController::class, 'destroy'])->name('armada.destroy');
-    Route::match(['get', 'delete'], '/armada/{id}/delete', [ArmadaController::class, 'destroy'])->name('armada.delete');
+
+    // Rute modul driver dilindungi middleware 'auth'
+    Route::resource('driver', DriverController::class);
 });
 
+// Endpoint API untuk praktikum deployment
+Route::get('/api/armada', function () {
+    return \App\Models\Armada::all();
+});
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/drivers', function () {
+    return \App\Models\Driver::all();
+});
+
+// Endpoint API untuk praktikum deployment
 Route::get('/api/paket-rentals', function () {
     return \App\Models\PaketRental::all();
 });
