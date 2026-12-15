@@ -61,3 +61,8 @@ Route::get('/api/armada', function () {
 Route::get('/api/drivers', function () {
     return \App\Models\Driver::all();
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/paket-rentals', function () {
+    return \App\Models\PaketRental::all();
+});
