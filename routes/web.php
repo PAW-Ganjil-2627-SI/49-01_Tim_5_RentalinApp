@@ -38,3 +38,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/armada/{id}', [ArmadaController::class, 'destroy'])->name('armada.destroy');
     Route::match(['get', 'delete'], '/armada/{id}/delete', [ArmadaController::class, 'destroy'])->name('armada.delete');
 });
+
+Route::get('/api/paket-rentals', function () {
+    return \App\Models\PaketRental::all();
+});
